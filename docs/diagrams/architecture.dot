@@ -1,0 +1,17 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.6, ranksep=0.28, bgcolor="white", pad=0.2];
+  node  [shape=box, fontname="Helvetica", fontsize=11, color="#444444", penwidth=1, width=4.6, margin="0.18,0.08"];
+  edge  [color="#555555", arrowsize=0.7];
+
+  ui   [label="Interface layer\nCLI: scan, fix, history, undo (GUI planned)"];
+  col  [label="Data collection layer\ndisk, driver, process and network collectors"];
+  diag [label="Diagnosis layer\nfindings + rule engine (cross-category correlation)"];
+  rem  [label="Remediation layer\nfix commands: snapshot, apply, verify, undo"];
+  log  [label="Logging layer\nSQLite audit log, snapshots, quarantine folder"];
+  win  [label="Windows APIs and tools\nPowerShell, CIM/WMI, pnputil,\nnetsh, psutil", style=dashed, color="#777777", width=2.2];
+
+  ui -> col -> diag -> rem -> log;
+  {rank=same; diag; win}
+  col -> win  [style=dashed, arrowhead=none, constraint=false];
+  rem -> win  [style=dashed, arrowhead=none, constraint=false];
+}
