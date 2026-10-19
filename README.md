@@ -7,11 +7,10 @@ Instructor: Engr. Muhammad Umer Haroon
 
 ## Group members
 
-| Name | Roll No. | GitHub | Main responsibility |
-|------|----------|--------|---------------------|
-| Umer Daraz (lead) | `<roll no.>` | [@Umar-svg](https://github.com/Umar-svg) | Core engine, audit log, network module, repo upkeep |
-| `<Member 2>` | `<roll no.>` | `@<username>` | Disk and process modules, VM test cases |
-| `<Member 3>` | `<roll no.>` | `@<username>` | Driver module, rule engine, report export |
+| Name | GitHub | Main responsibility |
+|------|--------|---------------------|
+| Umer Daraz (lead) | [@Umar-svg](https://github.com/Umar-svg) | Core engine, audit log, network and driver modules, rule engine, repo upkeep |
+| Zuhaib Ahmed | (to be added) | Disk and process modules, history filters, report export, VM test cases |
 
 ## Current status
 
@@ -19,9 +18,9 @@ Instructor: Engr. Muhammad Umer Haroon
 
 - [x] Requirements document (first version)
 - [x] Product backlog and task split
-- [ ] Core fix contract and SQLite audit log (in progress)
-- [ ] Network module: DNS detection and repair with undo (in progress)
-- [ ] CLI with `scan`, `fix`, `history`, `undo` (in progress)
+- [x] Core fix contract and SQLite audit log
+- [x] Network module: DNS detection and repair with undo
+- [x] CLI with `scan`, `fix`, `history`, `undo`
 - [ ] Disk module
 - [ ] Process module
 - [ ] Driver module
@@ -45,9 +44,13 @@ The code is split into layers so each part can be built and tested on its own:
 
 ```
 Smart-PC-Diagnostic-and-Auto-Repair-System/
-├── src/                     application code (added from Sprint 1)
-├── tests/                   unit tests (added from Sprint 1)
+├── src/pcdoctor/
+│   ├── core/                fix contract, journal, engine
+│   ├── modules/             one file per area (network so far)
+│   └── cli.py               command line interface
+├── tests/                   engine tests
 ├── docs/
+│   ├── PROPOSAL.md          original project proposal
 │   ├── requirements/
 │   │   ├── requirements.docx   editable source
 │   │   └── requirements.pdf    submitted version
@@ -55,12 +58,28 @@ Smart-PC-Diagnostic-and-Auto-Repair-System/
 │   └── backlog.md           product backlog / task list
 ├── CONTRIBUTING.md          naming, commit and versioning rules
 ├── CHANGELOG.md             what changed in each tagged version
+├── pyproject.toml
+├── LICENSE
 └── README.md
 ```
 
 ## Running it
 
-The code is not in the repository yet. Once the first modules are merged, it will run on Windows 10/11 with Python 3.11+, from an administrator terminal, with the commands `scan`, `fix`, `history` and `undo`.
+Requires Windows 10/11 and Python 3.10 or newer. Use an administrator terminal for anything that changes the system.
+
+```
+git clone https://github.com/Umar-svg/Smart-PC-Diagnostic-and-Auto-Repair-System.git
+cd Smart-PC-Diagnostic-and-Auto-Repair-System
+pip install -e .[dev]
+
+pcdoctor scan                               # look only, change nothing
+pcdoctor fix net.dns.unresolved --dry-run
+pcdoctor fix net.dns.unresolved
+pcdoctor history
+pcdoctor undo 1
+```
+
+Run the tests (they use a fake fix, so they work on any OS): `pytest`
 
 > Test fixes inside a Windows virtual machine with a snapshot, not on your own PC.
 
