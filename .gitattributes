@@ -1,0 +1,6 @@
+# Keep line endings consistent across Windows machines
+* text=auto
+*.bat text eol=crlf
+*.png binary
+*.pdf binary
+*.docx binary
