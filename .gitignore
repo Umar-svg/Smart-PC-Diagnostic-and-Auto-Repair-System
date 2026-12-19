@@ -8,5 +8,29 @@ dist/
 .pytest_cache/
 *.db
 *.spec
+!packaging/smart_pc_diag.spec
 .vscode/
 .idea/
+.coverage
+htmlcov/
+*.db-wal
+*.db-shm
+*.exe
+.devdata/
+scripts/scan_output.txt
+.venv-build/
+
+# GUI review images from scripts/gui_screenshots.py
+screenshots/
+
+# Submission and demo files (kept locally, not in the repository)
+Final_Submission/
+*.zip
+work_distribution.pdf
+demo_video.mp4
+demo_video_build/
+demo-video/
+video_clips/
+Claude outputs/
+push_log.txt
+report.html

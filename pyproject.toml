@@ -3,23 +3,46 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pcdoctor"
-version = "0.1.0"
-description = "Windows diagnostic tool that applies fixes and can undo every one of them"
+name = "smart-pc-diag"
+version = "0.8.1"
+description = "Windows diagnostic tool that applies fixes with consent and can undo every one of them"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { text = "MIT" }
-dependencies = []
+authors = [{ name = "Umer Daraz" }]
+# Windows-only packages are installed only on Windows, so unit tests still
+# install and run on any OS (NFR-MNT-003).
+dependencies = [
+    "psutil>=5.9",
+    "pywin32>=306; sys_platform == 'win32'",
+    "aiohttp>=3.9",          # async HTTP for the opt-in knowledge-base scraper
+    "beautifulsoup4>=4.12",  # HTML parsing for the scraper
+]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+gui = ["PySide6-Essentials>=6.6"]   # the graphical interface; the CLI works without it
+dev = ["pytest>=8", "pytest-cov>=5", "flake8>=7", "PySide6-Essentials>=6.6"]
+build = ["pyinstaller>=6.6", "PySide6-Essentials>=6.6"]
 
 [project.scripts]
-pcdoctor = "pcdoctor.cli:main"
+smart-pc-diag = "smart_pc_diag.presentation.cli:main"
+
+[project.gui-scripts]
+smart-pc-diag-gui = "smart_pc_diag.presentation.gui.app:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["smart_pc_diag*"]   # the old pcdoctor prototype is not packaged
+
+[tool.setuptools.package-data]
+smart_pc_diag = ["data/*.json"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["smart_pc_diag"]
+
+[tool.coverage.report]
+fail_under = 70        # NFR-MNT-003; the CI run fails below this

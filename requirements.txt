@@ -1,0 +1,6 @@
+# Runtime dependencies (same as pyproject.toml). Install with:  pip install -r requirements.txt
+psutil>=5.9
+pywin32>=306; sys_platform == "win32"
+aiohttp>=3.9
+beautifulsoup4>=4.12
+PySide6-Essentials>=6.6

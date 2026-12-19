@@ -1,0 +1,45 @@
+{
+  "_comment": "Smart PC Diagnostic configuration. Loaded only from the installation folder (NFR-SEC-004).",
+  "data_dir": "%ProgramData%\\SmartPCDiag",
+
+  "disk": {
+    "warning_free_percent": 15,
+    "critical_free_percent": 5,
+    "event_lookback_days": 7
+  },
+  "drivers": {
+    "event_lookback_days": 7
+  },
+  "processes": {
+    "cpu_percent_threshold": 80,
+    "memory_percent_threshold": 25,
+    "sampling_seconds": 10
+  },
+  "network": {
+    "gateway_timeout_seconds": 2,
+    "gateway_ping_count": 4,
+    "dns_timeout_seconds": 3,
+    "dns_test_host": "www.microsoft.com"
+  },
+  "diagnosis": {
+    "default_correlation_window_minutes": 10
+  },
+  "remediation": {
+    "fix_timeout_seconds": 120,
+    "failed_fix_lookback_days": 30,
+    "snapshot_retention_days": 30,
+    "quarantine_retention_days": 14,
+    "temp_folders": ["%TEMP%", "%SystemRoot%\\Temp"]
+  },
+  "audit": {
+    "scan_retention_count": 50
+  },
+  "knowledge_base": {
+    "device_error_codes_url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/device-manager-error-messages",
+    "request_timeout_seconds": 15
+  },
+  "api": {
+    "host": "127.0.0.1",
+    "port": 8765
+  }
+}

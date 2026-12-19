@@ -10,8 +10,8 @@ These are the rules our group agreed on. Keep to them so the history stays reada
 | Python modules and packages | lowercase, underscores | `disk_scanner.py` |
 | Classes | PascalCase | `FlushDnsFix`, `DiskCollector` |
 | Functions and variables | snake_case | `take_snapshot()`, `free_bytes` |
-| Fix IDs | `<category>.<action>` | `network.reset_dns`, `process.end_hung` |
-| Test files | `test_` + module name | `tests/test_disk_scanner.py` |
+| Fix IDs (SRS VR-04) | `FIX-<AAA>-<NN>` | `FIX-NET-02`, `FIX-PRC-01` |
+| Test files | `test_` + module name | `tests/unit/test_disk_collector.py` |
 | Documents | lowercase, hyphens, **no version or date in the name** | `requirements.pdf`, not `requirements_v2_final.pdf` |
 | Branches | `<type>/<short-description>` | `feature/disk-scan`, `fix/dns-undo`, `docs/requirements` |
 | Version tags | `vMAJOR.MINOR.PATCH` | `v0.1.0`, `v0.2.0`, `v1.0.0` |
@@ -63,3 +63,14 @@ The requirements document changes as the project goes on. When it does:
 ## 6. Testing fixes
 
 Never run fixes on your own machine while developing. Use the shared Windows VM image, take a snapshot, break something on purpose, run the fix, then run the undo and confirm the original state is back.
+
+## 7. Code quality gates
+
+Before opening a pull request, run from the repository root:
+
+```
+python -m pytest
+python -m flake8
+```
+
+Both must pass. Keep layer rules in mind: a lower layer never imports a higher one (`tests/unit/test_architecture.py` checks this). Any call into Windows goes through an adapter in `smart_pc_diag/windows` so it can be faked in tests.

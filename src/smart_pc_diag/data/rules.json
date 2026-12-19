@@ -1,0 +1,49 @@
+{
+  "_comment": "Cross-category correlation rules (FR-DIA-002, FR-DIA-003). Loaded only from the installation folder (NFR-SEC-004). Each condition matches findings by category and kind; all conditions must have evidence inside window_minutes. 'primary' is the index of the condition whose finding supplies the target and the fix details.",
+  "rules": [
+    {
+      "rule_id": "R-001",
+      "title": "Display driver instability is likely causing programs to crash",
+      "explanation": "The graphics driver reset shortly before a program crashed, which points to the display driver rather than the program. Rolling the display driver back to its previous version usually fixes this.",
+      "category": "drivers",
+      "conditions": [
+        {"category": "drivers", "kind": "driver.event.display_reset"},
+        {"category": "processes", "kind": "process.crash"}
+      ],
+      "window_minutes": 10,
+      "severity": "Critical",
+      "fix_id": "FIX-DRV-02",
+      "primary": 0,
+      "details": {"device_class": "Display"},
+      "target": "Display adapter"
+    },
+    {
+      "rule_id": "R-002",
+      "title": "Disk errors may be causing programs to crash",
+      "explanation": "Programs crashed around the same time the disk reported read or write errors, so they may be failing to load their own files. Back up your data and check the disk's health.",
+      "category": "disk",
+      "conditions": [
+        {"category": "disk", "kind": "disk.event.io_error"},
+        {"category": "processes", "kind": "process.crash"}
+      ],
+      "window_minutes": 10,
+      "severity": "Critical",
+      "fix_id": null,
+      "primary": 0
+    },
+    {
+      "rule_id": "R-003",
+      "title": "A network adapter driver problem is cutting off the network",
+      "explanation": "The router is unreachable and the network adapter also reports a device problem, so the adapter itself is the likely cause. Turning the device off and on again reloads its driver.",
+      "category": "network",
+      "conditions": [
+        {"category": "network", "kind": "network.gateway_unreachable"},
+        {"category": "drivers", "kind": "driver.device_problem", "details": {"device_class": "Net"}}
+      ],
+      "window_minutes": 10,
+      "severity": "Critical",
+      "fix_id": "FIX-DRV-01",
+      "primary": 1
+    }
+  ]
+}
